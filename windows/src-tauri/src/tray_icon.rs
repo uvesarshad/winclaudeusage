@@ -112,7 +112,12 @@ const SS: u32 = 4;
 /// Largest icon we will draw (guards absurd sizes).
 const MAX_SIZE: u32 = 256;
 
-fn render_with(state: &IconState, size: u32, dark_taskbar: bool, font: Option<&FontVec>) -> Vec<u8> {
+fn render_with(
+    state: &IconState,
+    size: u32,
+    dark_taskbar: bool,
+    font: Option<&FontVec>,
+) -> Vec<u8> {
     let size = size.min(MAX_SIZE);
     if size == 0 {
         return Vec::new();
@@ -126,13 +131,27 @@ fn render_with(state: &IconState, size: u32, dark_taskbar: bool, font: Option<&F
     };
     match state {
         IconState::NoCookie => {
-            c.fill(&mut pm, &spark_path(0.0, 0.0, n), neutral_rgb(dark_taskbar), 255);
+            c.fill(
+                &mut pm,
+                &spark_path(0.0, 0.0, n),
+                neutral_rgb(dark_taskbar),
+                255,
+            );
         }
         IconState::Expired => {
-            c.fill(&mut pm, &spark_path(0.0, 0.0, n), neutral_rgb(dark_taskbar), 255);
+            c.fill(
+                &mut pm,
+                &spark_path(0.0, 0.0, n),
+                neutral_rgb(dark_taskbar),
+                255,
+            );
             draw_warning_badge(&c, &mut pm, n);
         }
-        IconState::Percent { percent, band, stale } => {
+        IconState::Percent {
+            percent,
+            band,
+            stale,
+        } => {
             let badge = if *stale { STALE } else { band_rgb(*band) };
             match font {
                 Some(f) => draw_number(&c, &mut pm, f, *percent, badge, n),
@@ -162,9 +181,11 @@ impl Canvas {
 
     /// Punch a fully transparent hole.
     fn clear(&self, pm: &mut Pixmap, path: &Path) {
-        let mut paint = Paint::default();
-        paint.blend_mode = tiny_skia::BlendMode::Clear;
-        paint.anti_alias = true;
+        let paint = Paint {
+            blend_mode: tiny_skia::BlendMode::Clear,
+            anti_alias: true,
+            ..Default::default()
+        };
         pm.fill_path(path, &paint, FillRule::Winding, self.ts, None);
     }
 }
@@ -345,9 +366,9 @@ fn draw_number(c: &Canvas, pm: &mut Pixmap, font: &FontVec, percent: i64, badge:
         let mut last: Option<(f32, f32)> = None;
         for curve in &o.curves {
             let (start, end) = match curve {
-                OutlineCurve::Line(a, b) | OutlineCurve::Quad(a, _, b) | OutlineCurve::Cubic(a, _, _, b) => {
-                    (tx(*a), tx(*b))
-                }
+                OutlineCurve::Line(a, b)
+                | OutlineCurve::Quad(a, _, b)
+                | OutlineCurve::Cubic(a, _, _, b) => (tx(*a), tx(*b)),
             };
             if last.is_none_or(|l| (l.0 - start.0).abs() > 1e-3 || (l.1 - start.1).abs() > 1e-3) {
                 if last.is_some() {
@@ -440,7 +461,11 @@ mod tests {
     const SIZES: [u32; 4] = [16, 20, 24, 32];
 
     fn states() -> Vec<(&'static str, IconState)> {
-        let p = |percent, band, stale| IconState::Percent { percent, band, stale };
+        let p = |percent, band, stale| IconState::Percent {
+            percent,
+            band,
+            stale,
+        };
         vec![
             ("nocookie", IconState::NoCookie),
             ("expired", IconState::Expired),
@@ -482,11 +507,22 @@ mod tests {
     #[test]
     fn band_colour_present() {
         for size in SIZES {
-            for (band, rgb) in [(Band::Green, GREEN), (Band::Orange, ORANGE), (Band::Red, RED)] {
-                let st = IconState::Percent { percent: 50, band, stale: false };
+            for (band, rgb) in [
+                (Band::Green, GREEN),
+                (Band::Orange, ORANGE),
+                (Band::Red, RED),
+            ] {
+                let st = IconState::Percent {
+                    percent: 50,
+                    band,
+                    stale: false,
+                };
                 assert!(has_colour(&render(&st, size, true), rgb), "{band:?}@{size}");
                 // Fallback gauge too.
-                assert!(has_colour(&render_with(&st, size, true, None), rgb), "gauge {band:?}@{size}");
+                assert!(
+                    has_colour(&render_with(&st, size, true, None), rgb),
+                    "gauge {band:?}@{size}"
+                );
             }
         }
     }
@@ -494,7 +530,11 @@ mod tests {
     #[test]
     fn stale_uses_grey_not_band() {
         for size in SIZES {
-            let st = IconState::Percent { percent: 50, band: Band::Green, stale: true };
+            let st = IconState::Percent {
+                percent: 50,
+                band: Band::Green,
+                stale: true,
+            };
             let buf = render(&st, size, true);
             assert!(has_colour(&buf, STALE));
             assert!(!has_colour(&buf, GREEN));
@@ -507,15 +547,39 @@ mod tests {
             return; // no Windows fonts on this machine; the gauge test covers it
         }
         for size in SIZES {
-            let st = IconState::Percent { percent: 42, band: Band::Green, stale: false };
+            let st = IconState::Percent {
+                percent: 42,
+                band: Band::Green,
+                stale: false,
+            };
             let buf = render(&st, size, true);
             assert!(has_colour(&buf, WHITE), "white digits @{size}");
-            let st = IconState::Percent { percent: 80, band: Band::Orange, stale: false };
+            let st = IconState::Percent {
+                percent: 80,
+                band: Band::Orange,
+                stale: false,
+            };
             let buf = render(&st, size, true);
             assert!(has_colour(&buf, INK_DARK), "dark digits on orange @{size}");
             // Different numbers give different pictures.
-            let a = render(&IconState::Percent { percent: 12, band: Band::Green, stale: false }, size, true);
-            let b = render(&IconState::Percent { percent: 13, band: Band::Green, stale: false }, size, true);
+            let a = render(
+                &IconState::Percent {
+                    percent: 12,
+                    band: Band::Green,
+                    stale: false,
+                },
+                size,
+                true,
+            );
+            let b = render(
+                &IconState::Percent {
+                    percent: 13,
+                    band: Band::Green,
+                    stale: false,
+                },
+                size,
+                true,
+            );
             assert_ne!(a, b);
         }
     }
@@ -524,7 +588,10 @@ mod tests {
     fn neutral_glyph_follows_taskbar() {
         for size in SIZES {
             assert!(has_colour(&render(&IconState::NoCookie, size, true), WHITE));
-            assert!(has_colour(&render(&IconState::NoCookie, size, false), INK_DARK));
+            assert!(has_colour(
+                &render(&IconState::NoCookie, size, false),
+                INK_DARK
+            ));
             let exp = render(&IconState::Expired, size, false);
             assert!(has_colour(&exp, RED) && has_colour(&exp, INK_DARK));
         }
@@ -532,8 +599,26 @@ mod tests {
 
     #[test]
     fn gauge_fill_grows_with_percent() {
-        let low = render_with(&IconState::Percent { percent: 10, band: Band::Green, stale: false }, 24, true, None);
-        let high = render_with(&IconState::Percent { percent: 90, band: Band::Green, stale: false }, 24, true, None);
+        let low = render_with(
+            &IconState::Percent {
+                percent: 10,
+                band: Band::Green,
+                stale: false,
+            },
+            24,
+            true,
+            None,
+        );
+        let high = render_with(
+            &IconState::Percent {
+                percent: 90,
+                band: Band::Green,
+                stale: false,
+            },
+            24,
+            true,
+            None,
+        );
         let full = |b: &[u8]| b.chunks_exact(4).filter(|p| p[3] == 255).count();
         assert!(full(&high) > full(&low));
     }
@@ -541,8 +626,19 @@ mod tests {
     #[test]
     fn zero_and_huge_sizes_do_not_panic() {
         assert!(render(&IconState::NoCookie, 0, true).is_empty());
-        assert_eq!(render(&IconState::Expired, 1000, true).len(), (MAX_SIZE * MAX_SIZE * 4) as usize);
-        let _ = render(&IconState::Percent { percent: -5, band: Band::Green, stale: false }, 16, true);
+        assert_eq!(
+            render(&IconState::Expired, 1000, true).len(),
+            (MAX_SIZE * MAX_SIZE * 4) as usize
+        );
+        let _ = render(
+            &IconState::Percent {
+                percent: -5,
+                band: Band::Green,
+                stale: false,
+            },
+            16,
+            true,
+        );
     }
 
     /// Writes PNG samples of every state × size (on light and dark backgrounds,
@@ -566,7 +662,11 @@ mod tests {
         let row_h: u32 = SIZES.iter().map(|s| s + pad).sum::<u32>() + pad;
         for (dark, fname) in [(true, "dark"), (false, "light")] {
             for (font_on, suffix) in [(true, ""), (false, "-gauge")] {
-                let bg = if dark { [0x20u8, 0x20, 0x20] } else { [0xF3u8, 0xF3, 0xF3] };
+                let bg = if dark {
+                    [0x20u8, 0x20, 0x20]
+                } else {
+                    [0xF3u8, 0xF3, 0xF3]
+                };
                 let cell = 32 + pad;
                 let w = cols * cell + pad;
                 let h = row_h;
@@ -576,13 +676,19 @@ mod tests {
                 let mut y = pad;
                 for size in SIZES {
                     for (ci, (_, st)) in sts.iter().enumerate() {
-                        let buf = if font_on { render(st, size, dark) } else { render_with(st, size, dark, None) };
+                        let buf = if font_on {
+                            render(st, size, dark)
+                        } else {
+                            render_with(st, size, dark, None)
+                        };
                         let x0 = pad + ci as u32 * cell;
                         for py in 0..size {
                             for px in 0..size {
                                 let i = ((py * size + px) * 4) as usize;
                                 let a = buf[i + 3] as u32;
-                                let blend = |s: u8, d: u8| ((s as u32 * a + d as u32 * (255 - a)) / 255) as u8;
+                                let blend = |s: u8, d: u8| {
+                                    ((s as u32 * a + d as u32 * (255 - a)) / 255) as u8
+                                };
                                 let col = tiny_skia::ColorU8::from_rgba(
                                     blend(buf[i], bg[0]),
                                     blend(buf[i + 1], bg[1]),
@@ -602,8 +708,10 @@ mod tests {
                         img.pixels_mut()[(yy * w * zoom + xx) as usize] = s;
                     }
                 }
-                one.save_png(dir.join(format!("{fname}{suffix}-1x.png"))).unwrap();
-                img.save_png(dir.join(format!("{fname}{suffix}-8x.png"))).unwrap();
+                one.save_png(dir.join(format!("{fname}{suffix}-1x.png")))
+                    .unwrap();
+                img.save_png(dir.join(format!("{fname}{suffix}-8x.png")))
+                    .unwrap();
             }
         }
         eprintln!("samples in {}", dir.display());

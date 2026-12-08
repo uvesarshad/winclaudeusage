@@ -262,6 +262,9 @@ mod tests {
         );
         assert_eq!(s.key, Code::KeyU);
         // Same id the plugin would compute from its own string syntax.
-        assert_eq!(s.id(), Shortcut::from_str("Ctrl+Alt+Shift+Super+U").unwrap().id());
+        assert_eq!(
+            s.id(),
+            Shortcut::from_str("Ctrl+Alt+Shift+Super+U").unwrap().id()
+        );
     }
 }

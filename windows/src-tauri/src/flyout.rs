@@ -145,11 +145,9 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
         // Only a blur of a *visible* flyout counts as click-away: `hide()` itself
         // also produces `Focused(false)`, and recording that would make the next
         // hotkey/tray toggle within the guard window a no-op.
-        WindowEvent::Focused(false) => {
-            if w.is_visible().unwrap_or(false) {
-                let _ = w.hide();
-                state().last_blur_hide = Some(Instant::now());
-            }
+        WindowEvent::Focused(false) if w.is_visible().unwrap_or(false) => {
+            let _ = w.hide();
+            state().last_blur_hide = Some(Instant::now());
         }
         _ => {}
     });
@@ -221,9 +219,7 @@ pub fn toggle(app: &AppHandle, anchor: Option<PxRect>) {
     }
     let recent_blur = {
         let mut s = state();
-        let recent = s
-            .last_blur_hide
-            .is_some_and(|t| t.elapsed() < REOPEN_GUARD);
+        let recent = s.last_blur_hide.is_some_and(|t| t.elapsed() < REOPEN_GUARD);
         s.last_blur_hide = None;
         recent
     };
@@ -347,7 +343,12 @@ fn synth_anchor(monitor: PxRect, work_area: PxRect) -> PxRect {
         Some(Edge::Left) => (monitor.x, bottom),
         _ => (right, bottom),
     };
-    PxRect { x, y, width: 1, height: 1 }
+    PxRect {
+        x,
+        y,
+        width: 1,
+        height: 1,
+    }
 }
 
 /// The edge where the work area is inset from the monitor (largest inset wins).
@@ -432,7 +433,12 @@ mod tests {
     use super::*;
 
     fn r(x: i32, y: i32, width: u32, height: u32) -> PxRect {
-        PxRect { x, y, width, height }
+        PxRect {
+            x,
+            y,
+            width,
+            height,
+        }
     }
     fn sz(w: u32, h: u32) -> PhysicalSize<u32> {
         PhysicalSize::new(w, h)
@@ -444,11 +450,22 @@ mod tests {
     fn assert_inside(p: PhysicalPosition<i32>, s: PhysicalSize<u32>, wa: PxRect, gap: i64) {
         assert!(p.x as i64 >= wa.x as i64 + gap, "left {p:?} {wa:?}");
         assert!(p.y as i64 >= wa.y as i64 + gap, "top {p:?} {wa:?}");
-        assert!(p.x as i64 + s.width as i64 <= wa.right() - gap, "right {p:?} {wa:?}");
-        assert!(p.y as i64 + s.height as i64 <= wa.bottom() - gap, "bottom {p:?} {wa:?}");
+        assert!(
+            p.x as i64 + s.width as i64 <= wa.right() - gap,
+            "right {p:?} {wa:?}"
+        );
+        assert!(
+            p.y as i64 + s.height as i64 <= wa.bottom() - gap,
+            "bottom {p:?} {wa:?}"
+        );
     }
 
-    const MON: PxRect = PxRect { x: 0, y: 0, width: 1920, height: 1080 };
+    const MON: PxRect = PxRect {
+        x: 0,
+        y: 0,
+        width: 1920,
+        height: 1080,
+    };
 
     #[test]
     fn bottom_taskbar_100() {

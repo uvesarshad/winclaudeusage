@@ -96,8 +96,14 @@ fn bootstrap_edge_cases() {
     assert_eq!(parse_bootstrap(&json!([])), None);
     assert_eq!(parse_bootstrap(&json!({})), None);
     assert_eq!(parse_bootstrap(&json!({"account": null})), None);
-    assert_eq!(parse_bootstrap(&json!({"account": {"lastActiveOrgId": 42}})), None);
-    assert_eq!(parse_bootstrap(&json!({"account": {"lastActiveOrgId": ""}})), None);
+    assert_eq!(
+        parse_bootstrap(&json!({"account": {"lastActiveOrgId": 42}})),
+        None
+    );
+    assert_eq!(
+        parse_bootstrap(&json!({"account": {"lastActiveOrgId": ""}})),
+        None
+    );
 }
 
 // ------------------------------------------------------------------ usage
@@ -214,7 +220,13 @@ fn usage_float_values_truncate_toward_zero() {
 
 #[test]
 fn usage_non_object_body_is_an_error() {
-    for v in [json!(null), json!([]), json!("usage"), json!(42), json!(true)] {
+    for v in [
+        json!(null),
+        json!([]),
+        json!("usage"),
+        json!(42),
+        json!(true),
+    ] {
         assert_eq!(parse_usage(&v), Err(ParseError::NotAnObject), "{v}");
     }
 }
@@ -435,9 +447,7 @@ fn resets_missing_or_odd_container() {
     assert!(parse_limit_resets(Some(&json!(null)), now()).is_empty());
     assert!(parse_limit_resets(Some(&json!([])), now()).is_empty());
     assert!(parse_limit_resets(Some(&json!({"eligible": true})), now()).is_empty());
-    assert!(
-        parse_limit_resets(Some(&json!({"eligible": true, "grants": {}})), now()).is_empty()
-    );
+    assert!(parse_limit_resets(Some(&json!({"eligible": true, "grants": {}})), now()).is_empty());
 }
 
 #[test]

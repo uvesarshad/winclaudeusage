@@ -208,6 +208,14 @@ impl Engine {
         let Ok(_guard) = self.usage_fetch.try_lock() else {
             return;
         };
+        // A cookie saved while a fetch was in flight found it busy (no-op above);
+        // fetch again with the new cookie rather than wait for the next tick.
+        while self.fetch_usage_once().await {}
+    }
+
+    /// One usage fetch. Returns true when the cookie was replaced mid-fetch and
+    /// the result was discarded, so the caller should fetch again.
+    async fn fetch_usage_once(&self) -> bool {
         let cookie = {
             let mut g = self.lock();
             match g.cookie.clone() {
@@ -223,7 +231,7 @@ impl Engine {
             }
         };
         self.emit();
-        let Some(cookie) = cookie else { return };
+        let Some(cookie) = cookie else { return false };
 
         let result = self.client.fetch_all(&cookie).await;
         let now = Utc::now();
@@ -232,10 +240,11 @@ impl Engine {
             let mut g = self.lock();
             // The cookie may have been cleared or replaced while we were fetching.
             if g.cookie.as_deref() != Some(cookie.as_str()) {
+                let has_new = g.cookie.is_some();
                 g.fetch.loading = false;
                 drop(g);
                 self.emit();
-                return;
+                return has_new;
             }
             g.fetch.loading = false;
             match result.usage {
@@ -332,6 +341,7 @@ impl Engine {
         for (t, section) in toasts {
             notify::show(&self.app, &t, Some(section));
         }
+        false
     }
 
     fn note_failure(&self, g: &mut Inner, message: &str) {

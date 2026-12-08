@@ -75,7 +75,11 @@ fn backdrop_for(dark: bool, look: &SystemLook) -> Option<Effect> {
     if !look.win11 || look.high_contrast {
         return None;
     }
-    Some(if dark { Effect::MicaDark } else { Effect::MicaLight })
+    Some(if dark {
+        Effect::MicaDark
+    } else {
+        Effect::MicaLight
+    })
 }
 
 /// `*UsesLightTheme` DWORDs: 0 means dark; missing or any other value means light.
@@ -124,8 +128,7 @@ mod reg {
     use windows::core::{HSTRING, PCWSTR};
     use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_SUCCESS, WIN32_ERROR};
     use windows::Win32::System::Registry::{
-        RegGetValueW, HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, RRF_RT_REG_DWORD,
-        RRF_RT_REG_SZ,
+        RegGetValueW, HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, RRF_RT_REG_DWORD, RRF_RT_REG_SZ,
     };
 
     pub fn hkcu_dword(subkey: &str, value: &str) -> Option<u32> {
@@ -247,8 +250,14 @@ mod tests {
 
     #[test]
     fn backdrop_is_mica_only_on_win11_without_high_contrast() {
-        assert_eq!(backdrop_for(true, &look(true, false, true)), Some(Effect::MicaDark));
-        assert_eq!(backdrop_for(false, &look(true, false, true)), Some(Effect::MicaLight));
+        assert_eq!(
+            backdrop_for(true, &look(true, false, true)),
+            Some(Effect::MicaDark)
+        );
+        assert_eq!(
+            backdrop_for(false, &look(true, false, true)),
+            Some(Effect::MicaLight)
+        );
         assert_eq!(backdrop_for(true, &look(true, true, true)), None);
         assert_eq!(backdrop_for(true, &look(true, false, false)), None);
         assert_eq!(backdrop_for(false, &look(false, true, false)), None);
