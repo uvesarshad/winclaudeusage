@@ -63,7 +63,12 @@ pub struct Engine {
 impl Engine {
     /// Load settings, state, history and the active account's cookie.
     pub fn init(app: AppHandle) -> Arc<Engine> {
-        let settings = store::load_settings();
+        let mut settings = store::load_settings();
+        // Builds made before the fork existed saved the placeholder feed URL; once
+        // the real default ships, pick it up instead of keeping the dead one.
+        if settings.feed_url.contains(FEED_PLACEHOLDER) {
+            settings.feed_url = cub_core::settings::DEFAULT_FEED_URL.to_string();
+        }
         let mut persisted = store::load_persisted();
         let history = store::load_history();
 
