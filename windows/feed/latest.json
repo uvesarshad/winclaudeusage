@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "title": "ClaudeUsageBar for Windows",
+  "description": "First Windows release: tray usage, alerts and Anthropic status.",
+  "buttons": [
+    {
+      "label": "Release notes",
+      "url": "https://github.com/OWNER/ClaudeUsageBar/releases/latest",
+      "style": "secondary"
+    }
+  ]
+}

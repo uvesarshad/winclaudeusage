@@ -18,7 +18,9 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
     "publisher": "ClaudeUsageBar for Windows (community port)",
     "copyright": "MIT licensed. Port of ClaudeUsageBar by Artzainnn.",
     "category": "Utility",
@@ -32,11 +34,14 @@
     ],
     "createUpdaterArtifacts": true,
     "windows": {
-      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
       "nsis": {
         "installMode": "currentUser",
         "displayLanguageSelector": false,
-        "installerIcon": "icons/icon.ico"
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "./nsis/hooks.nsh"
       }
     }
   },
@@ -46,7 +51,9 @@
       "endpoints": [
         "https://github.com/OWNER/ClaudeUsageBar/releases/latest/download/latest.json"
       ],
-      "windows": { "installMode": "passive" }
+      "windows": {
+        "installMode": "passive"
+      }
     }
   }
 }

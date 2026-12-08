@@ -13,6 +13,34 @@ A lightweight, open-source macOS menu bar application that displays your Claude.
 
 **[Download Latest Release](https://github.com/Artzainnn/claudeusagebar/releases)** (DMG Installer)
 
+## 🪟 Windows (community port)
+
+`windows/` holds a Windows 10/11 tray port of this app, maintained in this fork. It is based on the original MIT-licensed [ClaudeUsageBar](https://github.com/Artzainnn/ClaudeUsageBar) by Artzainnn and is not affiliated with Anthropic or with the original author.
+
+**Install:** download `ClaudeUsageBar_<version>_x64-setup.exe` (or `_arm64-setup.exe`) from this fork's Releases and run it. It installs per user (no admin). The installer isn't code-signed, so SmartScreen may say "Windows protected your PC": choose **More info → Run anyway**.
+
+**Set up:** click the tray icon (if you can't see it, open the **^** overflow and drag it onto the taskbar), then follow the cookie steps in the flyout:
+
+1. Open [claude.ai/settings/usage](https://claude.ai/settings/usage) in your browser
+2. Press `F12` (or `Ctrl+Shift+I`) → **Network** tab
+3. Refresh the page and click the **usage** request
+4. Under **Request Headers**, copy the full **Cookie** value and paste it into the app → **Save & Fetch**
+
+The cookie is stored encrypted in Windows Credential Manager, never in a plain file. Toggle the flyout from anywhere with `Ctrl+Alt+U` (rebindable in Settings).
+
+**Build from source** (Windows, Rust stable with MSVC, Node 24, pnpm 11, WebView2 runtime):
+
+```powershell
+cd windows
+pnpm install
+pnpm tauri dev          # run in development
+cargo test -p cub-core  # core logic tests
+pnpm test               # UI tests
+pnpm tauri build        # NSIS installer in windows/target/release/bundle/nsis
+```
+
+Architecture notes: [docs/windows/ARCHITECTURE.md](docs/windows/ARCHITECTURE.md) · Releasing: [docs/windows/RELEASING.md](docs/windows/RELEASING.md)
+
 ## 📦 Set Up (1mn)
 
 1. Go to [claude.ai/settings/usage](https://claude.ai/settings/usage)
@@ -60,6 +88,7 @@ A lightweight, open-source macOS menu bar application that displays your Claude.
 
 ```
 app/        - macOS menu bar application (Swift/SwiftUI)
+windows/    - Windows tray port (Tauri v2: Rust + Svelte)
 website/    - Landing page (HTML/CSS)
 ```
 

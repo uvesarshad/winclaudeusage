@@ -1,0 +1,33 @@
+name: windows-ci
+
+on:
+  push:
+    paths: ["windows/**", ".github/workflows/windows-*.yml"]
+  pull_request:
+    paths: ["windows/**"]
+
+jobs:
+  test:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: windows/pnpm-lock.yaml
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: windows
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - run: cargo test -p cub-core
+      - run: cargo clippy --workspace --all-targets -- -D warnings
