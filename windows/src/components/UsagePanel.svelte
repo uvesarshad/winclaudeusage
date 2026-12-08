@@ -131,51 +131,60 @@
       <p class="small">{staleText}</p>
     {/if}
 
-    {#each rows as row (row.id)}
-      <div class="row" data-row={row.id}>
-        <div class="head">
-          <span class="sub">{row.title}</span>
-          {#if row.reset}
-            <span class="caption" title={row.resetHelp}>{row.reset}</span>
-          {/if}
-        </div>
-        <UsageBar value={row.value} band={row.band} pace={row.pace} label={row.title} />
-        <span class="caption">{row.caption}</span>
-      </div>
-    {/each}
+    {#if rows.length > 0}
+      <div class="card group" data-group="limits">
+        {#each rows as row (row.id)}
+          <div class="row" data-row={row.id}>
+            <div class="head">
+              <span class="title">{row.title}</span>
+              <span class="value">{row.caption}</span>
+            </div>
+            <UsageBar value={row.value} band={row.band} pace={row.pace} label={row.title} />
+            {#if row.reset}
+              <span class="small reset" title={row.resetHelp}>{row.reset}</span>
+            {/if}
+          </div>
+        {/each}
 
-    {#if extra}
-      <div class="row" data-row="extraUsage">
-        <div class="head">
-          <span class="sub">Extra usage</span>
-          <button class="link manage" type="button" onclick={() => void ipc.openUrl(MANAGE_URL)}>Manage →</button>
-        </div>
-        {#if extra.bar}
-          <UsageBar value={extra.bar.value} band={extra.bar.band} label="Extra usage" />
+        {#if showSparkline(app)}
+          <div class="spark-wrap"><Sparkline history={app.history} /></div>
         {/if}
-        {#if extra.line}
-          <div class="head caption">
-            <span>{extra.line}</span>
-            {#if extra.reset}<span>{extra.reset}</span>{/if}
+      </div>
+    {/if}
+
+    {#if extra || resets || showNoExtraUsage(snap)}
+      <div class="card group" data-group="extra">
+        {#if extra}
+          <div class="row" data-row="extraUsage">
+            <div class="head">
+              <span class="title">Extra usage</span>
+              <button class="link manage" type="button" onclick={() => void ipc.openUrl(MANAGE_URL)}>Manage →</button>
+            </div>
+            {#if extra.bar}
+              <UsageBar value={extra.bar.value} band={extra.bar.band} label="Extra usage" />
+            {/if}
+            {#if extra.line}
+              <div class="head caption">
+                <span>{extra.line}</span>
+                {#if extra.reset}<span>{extra.reset}</span>{/if}
+              </div>
+            {/if}
+            {#if extra.free}
+              <span class="small">{extra.free}</span>
+            {/if}
           </div>
         {/if}
-        {#if extra.free}
-          <span class="small free">{extra.free}</span>
+
+        {#if resets}
+          {#if extra}<hr class="divider" />{/if}
+          <div class="head caption" data-row="resets" title={resets.help}>
+            <span>{resets.title}</span>
+            {#if resets.detail}<span class="detail">{resets.detail}</span>{/if}
+          </div>
+        {:else if showNoExtraUsage(snap)}
+          <p class="small dim" data-row="noExtraUsage">No extra usage</p>
         {/if}
       </div>
-    {/if}
-
-    {#if resets}
-      <div class="head caption" data-row="resets" title={resets.help}>
-        <span>{resets.title}</span>
-        {#if resets.detail}<span>{resets.detail}</span>{/if}
-      </div>
-    {:else if showNoExtraUsage(snap)}
-      <p class="small dim" data-row="noExtraUsage">No extra usage</p>
-    {/if}
-
-    {#if showSparkline(app)}
-      <Sparkline history={app.history} />
     {/if}
   {/if}
 </div>
@@ -184,13 +193,18 @@
   .usage {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 10px;
   }
   p { margin: 0; }
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
   .row {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
   }
   .head {
     display: flex;
@@ -198,10 +212,20 @@
     justify-content: space-between;
     gap: 8px;
   }
+  .title { font-size: var(--fs-body); font-weight: 600; }
+  .value {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    color: var(--text-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .reset { font-variant-numeric: tabular-nums; }
+  .detail { color: var(--text-3); white-space: nowrap; }
+  .spark-wrap { padding-top: 2px; }
   .sub { font-size: var(--fs-body); }
   .muted { color: var(--text-2); }
   .error { color: var(--error-text); }
   .manage { font-weight: 600; }
-  .free { opacity: 0.85; }
   .dim { opacity: 0.6; }
 </style>

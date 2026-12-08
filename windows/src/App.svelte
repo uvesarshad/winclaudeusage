@@ -108,19 +108,19 @@
       <section id="section-usage"><UsagePanel {app} {now} /></section>
 
       {#if app.status}
-        <hr class="divider" />
         <section id="section-status"><StatusPanel status={app.status} {now} bind:detailsOpen={statusDetailsOpen} /></section>
       {/if}
 
       {#if app.usage}
-        <hr class="divider" />
         <UpdatedRow {app} {now} />
       {/if}
 
-      <section id="section-cookie"><CookiePanel {app} bind:open={cookieOpen} /></section>
+      <div class="actions">
+        <section id="section-cookie"><CookiePanel {app} bind:open={cookieOpen} /></section>
+        <section id="section-settings"><SettingsPanel {app} bind:open={settingsOpen} /></section>
+        <div id="section-settings-end"></div>
+      </div>
       <About version={app.appVersion} />
-      <section id="section-settings"><SettingsPanel {app} bind:open={settingsOpen} /></section>
-      <div id="section-settings-end"></div>
     {/if}
   </div>
 </main>
@@ -134,15 +134,16 @@
   .content {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: var(--pad);
+    gap: 12px;
+    padding: var(--pad) var(--pad) 12px;
   }
   .head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: -4px;
+    margin-bottom: -2px;
   }
+  .actions { display: flex; flex-direction: column; gap: 4px; }
   h1 {
     font-family: var(--font-display);
     font-size: var(--fs-title);

@@ -11,7 +11,7 @@
   let { history }: Props = $props();
 
   const W = 100;
-  const H = 24;
+  const H = 28;
 
   let points = $derived(sparklinePoints(history));
   let series = $derived(sparklineSeries(history));
@@ -67,13 +67,14 @@
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
   }
   svg {
     display: block;
     width: 100%;
-    height: 24px;
+    height: 28px;
     overflow: visible;
+    border-bottom: 1px solid var(--border);
   }
   .line {
     fill: none;

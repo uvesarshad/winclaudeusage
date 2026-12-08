@@ -56,8 +56,9 @@
 </script>
 
 <div class="cookie">
-  <button type="button" class="link toggle" aria-expanded={open} aria-controls={panelId} onclick={() => (open = !open)}>
-    {toggleLabel}
+  <button type="button" class="navrow" aria-expanded={open} aria-controls={panelId} onclick={() => (open = !open)}>
+    <span>{toggleLabel}</span>
+    <svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1 L5 5 L9 1" /></svg>
   </button>
 
   {#if open}
@@ -114,7 +115,7 @@
 </div>
 
 <style>
-  .cookie { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cookie { display: flex; flex-direction: column; gap: 6px; }
   .panel { display: flex; flex-direction: column; gap: 8px; width: 100%; }
   .expired {
     margin: 0;

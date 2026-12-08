@@ -19,7 +19,7 @@
   }
 </script>
 
-<div class="updated caption">
+<div class="updated small">
   <span>{last ? `Last updated: ${formatTime(last)}` : "Not updated yet"}</span>
   <button class="link" type="button" aria-disabled={loading} aria-busy={loading} onclick={onRefresh}>
     {#if loading}
@@ -37,7 +37,9 @@
     justify-content: space-between;
     gap: 8px;
     min-height: 18px;
+    padding: 0 2px;
   }
+  .updated .link { font-size: var(--fs-caption); font-weight: 600; }
   button[aria-disabled="true"] {
     color: var(--text-3);
     text-decoration: none;

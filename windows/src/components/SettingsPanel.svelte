@@ -182,11 +182,11 @@
 <div class="settings">
   <button
     type="button"
-    class="link toggle"
+    class="navrow"
     aria-expanded={open}
     aria-controls="settings-card"
     onclick={() => (open = !open)}
-  >{open ? "Hide Settings" : "Settings"}</button>
+  ><span>{open ? "Hide Settings" : "Settings"}</span><svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1 L5 5 L9 1" /></svg></button>
 
   {#if open}
     <div class="card body" id="settings-card">
@@ -358,8 +358,7 @@
   .settings {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    gap: 6px;
   }
   .body {
     align-self: stretch;

@@ -25,7 +25,7 @@
   }
 </script>
 
-<div class="status">
+<div class="status card">
   <div class="row">
     <span
       class="dot"
@@ -95,11 +95,11 @@
 
 <style>
   .status { display: flex; flex-direction: column; gap: 8px; }
-  .row { display: flex; align-items: flex-start; gap: 6px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; margin-top: 4px; }
+  .row { display: flex; align-items: flex-start; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; margin-top: 5px; }
   .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .headline { overflow-wrap: anywhere; }
-  .context { font-size: 10.5px; color: var(--text-2); overflow-wrap: anywhere; }
+  .context { font-size: var(--fs-small); color: var(--text-3); line-height: 1.4; overflow-wrap: anywhere; }
   .toggle {
     flex: none;
     border: none;

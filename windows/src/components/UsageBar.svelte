@@ -45,21 +45,21 @@
 <style>
   .bar {
     position: relative;
-    /* Taller hover target than the 6 px track without changing layout. */
+    /* Taller hover target than the 8 px track without changing layout. */
     padding: 4px 0;
     margin: -4px 0;
   }
   .track {
     position: relative;
-    height: 6px;
-    border-radius: 3px;
+    height: 8px;
+    border-radius: 4px;
     background: var(--track);
     /* Clips the fill and trims a tick near either end against the rounded cap. */
     overflow: hidden;
   }
   .fill {
     height: 100%;
-    border-radius: 3px;
+    border-radius: 4px;
   }
   /* High contrast: system colours, so the fill can't vanish into the track. */
   :global(:root[data-hc="1"]) .fill { background: Highlight !important; }

@@ -149,7 +149,36 @@ button {
 .caption { font-size: var(--fs-caption); color: var(--text-2); }
 .small { font-size: var(--fs-small); color: var(--text-3); }
 .divider { height: 1px; background: var(--border); border: none; margin: 0; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px; }
+
+/* Full-width disclosure row (Cookie, Settings): label left, chevron right. */
+.navrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-body);
+  text-align: left;
+}
+.navrow:hover { background: var(--control-hover); }
+.navrow .chev {
+  flex: none;
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(-90deg);
+  transition: transform 120ms ease-out;
+}
+.navrow[aria-expanded="true"] .chev { transform: rotate(0deg); }
+@media (prefers-reduced-motion: reduce) { .navrow .chev { transition: none; } }
 
 input[type="checkbox"] { accent-color: var(--accent); margin: 2px 0 0; }
 

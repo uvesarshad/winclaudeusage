@@ -16,6 +16,6 @@
 </p>
 
 <style>
-  .about { margin: 0; line-height: 1.5; }
+  .about { margin: 0; line-height: 1.5; text-align: center; padding: 2px 8px 0; }
   .inline { font-size: inherit; }
 </style>
