@@ -19,7 +19,11 @@
   const toggleLabel = $derived(open ? "Hide Cookie" : app.cookie.present ? "Update Session Cookie" : "Set Session Cookie");
   // Never put the masked value into the field itself: it would be saved back as a cookie.
   const placeholder = $derived(app.cookie.present && app.cookie.masked ? `Saved: ${app.cookie.masked}` : "Paste cookie here...");
-  const errorLine = $derived(localError ?? app.fetch.error);
+  // "not set" / "expired" already head the flyout (and expiry has its own callout
+  // in this panel), so don't repeat them under the paste box.
+  const redundant = (e: string | null) =>
+    !!e && (e === "Session cookie not set" || e.startsWith("Cookie expired"));
+  const errorLine = $derived(localError ?? (redundant(app.fetch.error) ? null : app.fetch.error));
   const infoLine = $derived(errorLine ? null : app.fetch.info);
 
   async function save() {
