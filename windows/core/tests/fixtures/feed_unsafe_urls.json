@@ -1,0 +1,22 @@
+{
+  "version": "9.0.0",
+  "title": "Totally legit",
+  "description": "Click the buttons.",
+  "buttons": [
+    { "label": "Userinfo trick", "url": "https://github.com@evil.com/x" },
+    { "label": "Lookalike", "url": "https://evilgithub.com/x" },
+    { "label": "Plain http", "url": "http://github.com/x" },
+    { "label": "Backslash trick", "url": "https://evil.com\\@github.com/" },
+    { "label": "", "url": "https://github.com/empty-label" },
+    { "label": "Upper host", "url": "https://GITHUB.COM/OWNER/ClaudeUsageBar" },
+    { "label": "Close", "action": "dismiss" }
+  ],
+  "message": {
+    "id": "unsafe-msg",
+    "notify": false,
+    "download_url": "https://github.com/not-used-because-buttons-present",
+    "buttons": [
+      { "label": "Bad", "url": "javascript:alert(1)" }
+    ]
+  }
+}

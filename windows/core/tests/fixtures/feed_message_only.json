@@ -1,0 +1,13 @@
+{
+  "message": {
+    "id": "2026-12-survey",
+    "heading": "Quick question",
+    "title": "Help shape the next release",
+    "body": "Tell us what you want in two minutes.",
+    "notification": { "title": "We'd love your feedback", "body": "Two-minute survey inside." },
+    "buttons": [
+      { "label": "Take the survey", "url": "https://claudeusagebar.com/survey", "style": "primary" },
+      { "label": "No thanks", "action": "dismiss" }
+    ]
+  }
+}
