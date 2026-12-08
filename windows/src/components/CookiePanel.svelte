@@ -55,14 +55,14 @@
   }
 </script>
 
-<div class="cookie">
+<div class="cookie disclosure">
   <button type="button" class="navrow" aria-expanded={open} aria-controls={panelId} onclick={() => (open = !open)}>
     <span>{toggleLabel}</span>
     <svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1 L5 5 L9 1" /></svg>
   </button>
 
   {#if open}
-    <div class="card panel" id={panelId}>
+    <div class="disclosure-body panel" id={panelId}>
       {#if app.auth === "expired"}
         <p class="expired" role="status">Your cookie has expired. Paste a fresh one to resume updates.</p>
       {/if}
@@ -115,8 +115,7 @@
 </div>
 
 <style>
-  .cookie { display: flex; flex-direction: column; gap: 6px; }
-  .panel { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .panel { gap: 8px; }
   .expired {
     margin: 0;
     padding: 6px 8px;
@@ -135,6 +134,6 @@
   .result { margin: 0; font-size: var(--fs-caption); word-break: break-word; }
   .result.info { color: var(--text-2); }
   .result.error { color: var(--error-text); }
-  .signin { display: flex; flex-direction: column; gap: 2px; }
+  .signin { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
   .note { margin: 0; }
 </style>

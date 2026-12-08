@@ -179,7 +179,7 @@
   </div>
 {/snippet}
 
-<div class="settings">
+<div class="settings disclosure">
   <button
     type="button"
     class="navrow"
@@ -189,7 +189,7 @@
   ><span>{open ? "Hide Settings" : "Settings"}</span><svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1 L5 5 L9 1" /></svg></button>
 
   {#if open}
-    <div class="card body" id="settings-card">
+    <div class="disclosure-body body" id="settings-card">
       {#if saveError}
         <p class="error" role="alert">{saveError}</p>
       {/if}
@@ -355,17 +355,7 @@
 </div>
 
 <style>
-  .settings {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .body {
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .body { gap: 12px; }
   .group, .field {
     display: flex;
     flex-direction: column;

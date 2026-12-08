@@ -151,7 +151,21 @@ button {
 .divider { height: 1px; background: var(--border); border: none; margin: 0; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px; }
 
-/* Full-width disclosure row (Cookie, Settings): label left, chevron right. */
+/* Disclosure card (Cookie, Settings): one bordered card holding a full-width
+   header row (label left, chevron right) and, when open, its body below a divider. */
+.disclosure {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.disclosure-body {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+}
 .navrow {
   display: flex;
   align-items: center;
@@ -159,13 +173,15 @@ button {
   gap: 8px;
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  border: none;
+  border-radius: calc(var(--radius-lg) - 1px);
+  background: none;
   color: var(--text);
   font-size: var(--fs-body);
   text-align: left;
 }
+.navrow[aria-expanded="true"] { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.navrow:focus-visible { outline-offset: -2px; border-radius: calc(var(--radius-lg) - 1px); }
 .navrow:hover { background: var(--control-hover); }
 .navrow .chev {
   flex: none;
