@@ -5,6 +5,7 @@
   import { onMount, tick } from "svelte";
   import type { AppState, Section } from "./lib/types";
   import * as ipc from "./lib/ipc";
+  import { playEnter, playExit, type Edge } from "./lib/motion";
   import PinTip from "./components/PinTip.svelte";
   import Banner from "./components/Banner.svelte";
   import AccountMenu from "./components/AccountMenu.svelte";
@@ -22,6 +23,7 @@
   let statusDetailsOpen = $state(false);
   let content: HTMLElement | undefined = $state();
   let lastFocusSeq = -1;
+  let edge: Edge = "bottom";
 
   function apply(s: AppState) {
     const firstState = app === null;
@@ -50,8 +52,16 @@
 
   onMount(() => {
     let unlisten: (() => void) | undefined;
+    let unShown: (() => void) | undefined;
+    let unHiding: (() => void) | undefined;
     ipc.onState(apply).then((u) => (unlisten = u));
     ipc.getState().then(apply);
+    // Open/close animation (see lib/motion.ts and flyout.rs).
+    ipc.onShown((e) => {
+      edge = (["bottom", "top", "left", "right"].includes(e) ? e : "bottom") as Edge;
+      playEnter(content, edge);
+    }).then((u) => (unShown = u));
+    ipc.onHiding(() => playExit(content, edge)).then((u) => (unHiding = u));
 
     const ticker = setInterval(() => (now = new Date()), 60_000);
     const onVisible = () => { if (!document.hidden) now = new Date(); };
@@ -73,6 +83,8 @@
 
     return () => {
       unlisten?.();
+      unShown?.();
+      unHiding?.();
       clearInterval(ticker);
       document.removeEventListener("visibilitychange", onVisible);
       window.removeEventListener("focus", onVisible);

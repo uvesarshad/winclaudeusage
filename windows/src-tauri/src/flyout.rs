@@ -4,8 +4,14 @@
 //!
 //! FROZEN CONTRACT (wave 0): signatures below.
 //!
+//! Open/close animation: `show` emits `flyout-shown` (payload: the taskbar edge,
+//! "bottom" | "top" | "left" | "right") so the UI can slide its content in from
+//! that side; `hide` emits `flyout-hiding`, lets the UI fade out for
+//! `HIDE_DELAY`, then hides the window. A `show` during that delay cancels the
+//! pending hide (generation counter), and a hiding window counts as not visible.
+//!
 //! State (last anchor, logical content height, instant of the last focus-loss
-//! hide) lives in a module-private `OnceLock<Mutex<_>>`. The lock is never held
+//! hide, last taskbar edge, pending-hide generation) lives in a module-private `OnceLock<Mutex<_>>`. The lock is never held
 //! across a window call: window operations can synchronously dispatch window
 //! events (e.g. `Focused(false)`) whose handler locks the state again.
 
@@ -13,7 +19,7 @@ use std::sync::{Mutex, MutexGuard, OnceLock};
 use std::time::{Duration, Instant};
 
 use tauri::{
-    AppHandle, Manager, Monitor, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow,
+    AppHandle, Emitter, Manager, Monitor, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow,
     WebviewWindowBuilder, WindowEvent,
 };
 
@@ -34,6 +40,13 @@ const GAP: f64 = 8.0;
 /// that caused the focus loss (clicking the tray icon deactivates the flyout
 /// before the tray event arrives), so `toggle` must not reopen the window.
 const REOPEN_GUARD: Duration = Duration::from_millis(300);
+/// How long the UI gets to play its close animation before the window hides.
+/// Matches the exit transition in App.svelte (plus a frame of slack).
+const HIDE_DELAY: Duration = Duration::from_millis(130);
+
+/// UI events for the open/close animation.
+pub const SHOWN_EVENT: &str = "flyout-shown";
+pub const HIDING_EVENT: &str = "flyout-hiding";
 
 /// A physical-pixel rectangle.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -89,11 +102,28 @@ enum Edge {
     Right,
 }
 
+impl Edge {
+    fn as_str(self) -> &'static str {
+        match self {
+            Edge::Bottom => "bottom",
+            Edge::Top => "top",
+            Edge::Left => "left",
+            Edge::Right => "right",
+        }
+    }
+}
+
 struct State {
     anchor: Option<PxRect>,
     /// Logical (CSS px) height, already clamped to MIN..=MAX.
     height: f64,
     last_blur_hide: Option<Instant>,
+    /// Taskbar edge used by the last placement (drives the slide direction).
+    edge: Edge,
+    /// True between `hide` and the delayed `win.hide()`.
+    hiding: bool,
+    /// Bumped by every `hide` and `show`; a delayed hide only runs if unchanged.
+    hide_gen: u64,
 }
 
 fn state() -> MutexGuard<'static, State> {
@@ -104,6 +134,9 @@ fn state() -> MutexGuard<'static, State> {
                 anchor: None,
                 height: INITIAL_HEIGHT,
                 last_blur_hide: None,
+                edge: Edge::Bottom,
+                hiding: false,
+                hide_gen: 0,
             })
         })
         .lock()
@@ -136,17 +169,17 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
 
     round_corners(&win);
 
-    let w = win.clone();
+    let handle = app.clone();
     win.on_window_event(move |event| match event {
         WindowEvent::CloseRequested { api, .. } => {
             api.prevent_close();
-            let _ = w.hide();
+            hide(&handle);
         }
         // Only a blur of a *visible* flyout counts as click-away: `hide()` itself
         // also produces `Focused(false)`, and recording that would make the next
         // hotkey/tray toggle within the guard window a no-op.
-        WindowEvent::Focused(false) if w.is_visible().unwrap_or(false) => {
-            let _ = w.hide();
+        WindowEvent::Focused(false) if is_visible(&handle) => {
+            hide(&handle);
             state().last_blur_hide = Some(Instant::now());
         }
         _ => {}
@@ -192,18 +225,53 @@ pub fn show(app: &AppHandle, anchor: Option<PxRect>) {
         log::warn!("flyout::show before flyout::create");
         return;
     };
+    {
+        // Cancel a pending animated hide.
+        let mut s = state();
+        s.hide_gen = s.hide_gen.wrapping_add(1);
+        s.hiding = false;
+    }
     place(app, &win);
+    let edge = state().edge.as_str();
     if let Err(e) = win.show() {
         log::warn!("flyout show failed: {e}");
     }
     let _ = win.set_focus();
+    let _ = app.emit_to(FLYOUT_LABEL, SHOWN_EVENT, edge);
     Engine::get(app).refresh_system();
 }
 
+/// Animated hide: tell the UI to play its close transition, then hide the window
+/// after `HIDE_DELAY` unless a `show` (or another hide) came in meanwhile.
 pub fn hide(app: &AppHandle) {
-    if let Some(win) = window(app) {
-        let _ = win.hide();
+    let Some(win) = window(app) else { return };
+    if !win.is_visible().unwrap_or(false) {
+        return;
     }
+    let gen = {
+        let mut s = state();
+        if s.hiding {
+            return;
+        }
+        s.hiding = true;
+        s.hide_gen = s.hide_gen.wrapping_add(1);
+        s.hide_gen
+    };
+    let _ = app.emit_to(FLYOUT_LABEL, HIDING_EVENT, ());
+    std::thread::spawn(move || {
+        std::thread::sleep(HIDE_DELAY);
+        let still_hiding = {
+            let mut s = state();
+            let ok = s.hiding && s.hide_gen == gen;
+            if ok {
+                s.hiding = false;
+            }
+            ok
+        };
+        if still_hiding {
+            let _ = win.hide();
+        }
+    });
 }
 
 /// Toggle. A click on the tray icon that arrives right after a focus-loss hide
@@ -228,10 +296,13 @@ pub fn toggle(app: &AppHandle, anchor: Option<PxRect>) {
     }
 }
 
+/// Visible and not on its way out (a window mid-close-animation counts as hidden,
+/// so a hotkey press during the fade reopens it rather than hiding it twice).
 pub fn is_visible(app: &AppHandle) -> bool {
     window(app)
         .and_then(|w| w.is_visible().ok())
         .unwrap_or(false)
+        && !state().hiding
 }
 
 /// UI reports its content height (CSS px); clamp to MIN..=MAX and re-anchor.
@@ -275,6 +346,7 @@ fn place(app: &AppHandle, win: &WebviewWindow) {
     let scale = monitor.scale_factor();
     let size = fit_size(height, scale, wa);
     let pos = compute_position(mon, wa, anchor, size, scale);
+    state().edge = taskbar_edge(mon, wa, anchor);
 
     // Position first so a cross-monitor move (and its DPI-change resize by the
     // windowing layer) happens before the final size is applied; then position

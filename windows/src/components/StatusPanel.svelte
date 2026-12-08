@@ -29,6 +29,7 @@
   <div class="row">
     <span
       class="dot"
+      class:pulse={status.hasIssue}
       style:background={`var(--${statusColor(status.effectiveIndicator)})`}
       data-color={statusColor(status.effectiveIndicator)}
       aria-hidden="true"
@@ -49,7 +50,7 @@
   </div>
 
   {#if expanded}
-    <div class="details" id={`${panelId}-details`}>
+    <div class="details reveal" id={`${panelId}-details`}>
       {#each status.incidents as incident (incident.id)}
         {@const badge = badgeColor(incident.status)}
         {@const updated = updatedText(incident.updatedAt)}
@@ -99,6 +100,21 @@
   .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; margin-top: 5px; }
   .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .headline { overflow-wrap: anywhere; }
+  /* A soft ring that breathes while a tracked service has an issue. */
+  .dot.pulse { position: relative; }
+  .dot.pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: ring 2s var(--ease-out) infinite;
+  }
+  @keyframes ring {
+    from { transform: scale(1); opacity: 0.6; }
+    to { transform: scale(2.6); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dot.pulse::after { animation: none; } }
   .context { font-size: var(--fs-small); color: var(--text-3); line-height: 1.4; overflow-wrap: anywhere; }
   .toggle {
     flex: none;

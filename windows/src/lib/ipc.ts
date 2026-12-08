@@ -28,6 +28,16 @@ export const switchAccount = (id: string) => invoke<void>("switch_account", { id
 export const removeAccount = (id: string) => invoke<void>("remove_account", { id });
 export const renameAccount = (id: string, label: string) => invoke<void>("rename_account", { id, label });
 
+/** Rust showed the flyout; payload is the taskbar edge it opened from. */
+export function onShown(cb: (edge: string) => void): Promise<UnlistenFn> {
+  return listen<string>("flyout-shown", (e) => cb(e.payload));
+}
+
+/** Rust is about to hide the flyout (after a short close animation). */
+export function onHiding(cb: () => void): Promise<UnlistenFn> {
+  return listen<null>("flyout-hiding", () => cb());
+}
+
 export function onState(cb: (s: AppState) => void): Promise<UnlistenFn> {
   return listen<AppState>(STATE_EVENT, (e) => cb(e.payload));
 }

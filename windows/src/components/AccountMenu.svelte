@@ -218,7 +218,13 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    transform-origin: top right;
+    animation: pop 150ms var(--ease-out);
   }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .menu { animation: none; } }
   .menu:focus { outline: none; }
   .row { display: flex; align-items: center; gap: 2px; min-height: 28px; }
   .switch {

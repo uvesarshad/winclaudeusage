@@ -60,6 +60,15 @@
   .fill {
     height: 100%;
     border-radius: 4px;
+    /* New data slides the fill rather than jumping. */
+    transition: width 500ms var(--ease-out), background-color 300ms ease-out;
+  }
+  .tick { transition: left 500ms var(--ease-out); }
+  .tooltip { animation: tip 120ms ease-out; }
+  @keyframes tip { from { opacity: 0; transform: translateY(2px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .fill, .tick { transition: none; }
+    .tooltip { animation: none; }
   }
   /* High contrast: system colours, so the fill can't vanish into the track. */
   :global(:root[data-hc="1"]) .fill { background: Highlight !important; }

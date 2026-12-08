@@ -111,7 +111,7 @@
   });
 </script>
 
-<div class="usage">
+<div class="usage" data-stagger>
   {#if app.fetch.error}
     <p class="error caption" role="alert">{app.fetch.error}</p>
   {/if}
