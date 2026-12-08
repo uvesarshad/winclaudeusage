@@ -1,0 +1,60 @@
+{
+  "five_hour": { "utilization": 40.0, "resets_at": "2026-12-08T15:00:00Z" },
+  "seven_day": { "utilization": 20.0, "resets_at": "2026-12-12T00:00:00Z" },
+  "cedar_ember": {
+    "eligible": true,
+    "grants": [
+      {
+        "id": "grant_usable",
+        "label": "Holiday reset",
+        "resets_left": 2,
+        "paused": false,
+        "starts_at": "2026-12-01T00:00:00.000000+00:00",
+        "ends_at": "2026-12-31T23:59:59.000000+00:00"
+      },
+      {
+        "id": "grant_no_label_no_start",
+        "resets_left": 1,
+        "ends_at": "2027-01-15T00:00:00Z"
+      },
+      {
+        "id": "grant_paused",
+        "label": "Paused reset",
+        "resets_left": 3,
+        "paused": true,
+        "starts_at": "2026-12-01T00:00:00Z",
+        "ends_at": "2026-12-31T00:00:00Z"
+      },
+      {
+        "id": "grant_expired",
+        "label": "Expired reset",
+        "resets_left": 1,
+        "paused": false,
+        "starts_at": "2026-11-01T00:00:00Z",
+        "ends_at": "2026-12-01T00:00:00Z"
+      },
+      {
+        "id": "grant_not_started",
+        "label": "Future reset",
+        "resets_left": 1,
+        "paused": false,
+        "starts_at": "2026-12-20T00:00:00Z",
+        "ends_at": "2027-01-20T00:00:00Z"
+      },
+      {
+        "id": "grant_zero_left",
+        "label": "Used up",
+        "resets_left": 0,
+        "paused": false,
+        "starts_at": "2026-12-01T00:00:00Z",
+        "ends_at": "2026-12-31T00:00:00Z"
+      },
+      {
+        "id": "grant_no_end",
+        "label": "No end date",
+        "resets_left": 1,
+        "starts_at": "2026-12-01T00:00:00Z"
+      }
+    ]
+  }
+}

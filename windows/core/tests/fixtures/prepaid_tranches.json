@@ -1,0 +1,13 @@
+{
+  "currency": "GBP",
+  "tranches": [
+    { "id": "tranche_0001", "original_amount_minor_units": 1000, "remaining_amount_minor_units": 400, "expires_at": "2027-06-01T00:00:00Z" },
+    { "id": "tranche_0002", "original_amount_minor_units": 500, "remaining_amount_minor_units": 250.9 },
+    { "id": "tranche_0003", "original_amount_minor_units": 500 }
+  ],
+  "promo_tranches": [
+    { "id": "promo_0001", "original_amount_minor_units": 2000, "remaining_amount_minor_units": 1500, "promo_code": "EXAMPLE" },
+    "not-an-object",
+    { "id": "promo_0002", "remaining_amount_minor_units": "oops" }
+  ]
+}
