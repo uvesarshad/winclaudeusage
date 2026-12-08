@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
+PackageIdentifier: OWNER.ClaudeUsageBar
+PackageVersion: VERSION
+PackageLocale: en-US
+Publisher: OWNER
+PackageName: ClaudeUsageBar for Windows
+License: MIT
+LicenseUrl: https://github.com/OWNER/ClaudeUsageBar/blob/main/LICENSE
+ShortDescription: Claude.ai session and weekly usage in the Windows system tray.
+Description: A Windows port of the MIT-licensed ClaudeUsageBar for macOS. Shows usage limits, alerts at thresholds and reports Anthropic service status. Not affiliated with Anthropic.
+Tags: [claude, usage, tray, anthropic]
+ReleaseNotesUrl: https://github.com/OWNER/ClaudeUsageBar/releases/tag/windows-vVERSION
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0
