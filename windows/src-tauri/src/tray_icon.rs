@@ -483,12 +483,14 @@ mod tests {
     }
 
     fn has_colour(buf: &[u8], rgb: Rgb) -> bool {
-        buf.chunks_exact(4)
+        buf.as_chunks::<4>()
+            .0
+            .iter()
             .any(|p| p[3] == 255 && p[0] == rgb.0 && p[1] == rgb.1 && p[2] == rgb.2)
     }
 
     fn opaque(buf: &[u8]) -> usize {
-        buf.chunks_exact(4).filter(|p| p[3] > 0).count()
+        buf.as_chunks::<4>().0.iter().filter(|p| p[3] > 0).count()
     }
 
     #[test]
@@ -619,7 +621,7 @@ mod tests {
             true,
             None,
         );
-        let full = |b: &[u8]| b.chunks_exact(4).filter(|p| p[3] == 255).count();
+        let full = |b: &[u8]| b.as_chunks::<4>().0.iter().filter(|p| p[3] == 255).count();
         assert!(full(&high) > full(&low));
     }
 
