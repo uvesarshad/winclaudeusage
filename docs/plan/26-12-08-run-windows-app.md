@@ -48,7 +48,8 @@ Common acceptance (every Rust task): `cargo test -p cub-core` and `cargo check -
 
 ## Open
 - T10 (+ T24 first-fetch toast): needs the owner's real cookie in the running app.
-- T27, T28: done in code; endpoint/feed URLs hold an `OWNER` placeholder until T26 gives the fork URL (one find-and-replace in `tauri.conf.json`, `core/src/settings.rs` default, `windows/feed/latest.json`).
+- T26 done: home repo `uvesarshad/winclaudeusage` (owner-created, not a fork); feed, updater and winget point at it; `windows-app` pushed to its `main` (owner-approved, 26-12-08).
+- CI: first `windows-ci` run on the repo never started — GitHub refused the job for account billing (failed payment / spending limit). Private repos use paid Actions minutes; public repos run free. Owner decision.
 - T31: x64 installer verified; ARM64 builds only in CI (this PC lacks MSVC ARM64 tools), first run on the fork.
 - T33: remaining physical QA (DPI, multi-monitor, taskbar edges, high contrast, sleep/wake, Windows 10, fresh account).
 - E1: live cookie capture needs the owner to sign in once. E5: winget/Store submission (owner).
