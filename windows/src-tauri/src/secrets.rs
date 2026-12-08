@@ -22,6 +22,13 @@
 //! "no cookie" (`None`). Clearing deletes the header and parts `1..` until the
 //! first missing part past the header's count; missing entries are not errors.
 //! An empty cookie is treated as a clear.
+//!
+//! All Credential Manager access in this process is serialised by one mutex:
+//! concurrent CredWrite/CredDelete calls from several threads of the same
+//! process were observed to drop operations (deleted parts reappearing or
+//! surviving a clear), which would leave stale cookie fragments behind.
+
+use std::sync::{Mutex, MutexGuard};
 
 use keyring::Entry;
 
@@ -34,15 +41,24 @@ const PART_UNITS: usize = 1000;
 const MAX_PARTS: usize = 64;
 const HEADER_PREFIX: &str = "v1:";
 
+static CRED_LOCK: Mutex<()> = Mutex::new(());
+
+/// Serialise Credential Manager access (see module docs). Poisoning is
+/// ignored: the guarded data is `()`, so there is no state to corrupt.
+fn cred_lock() -> MutexGuard<'static, ()> {
+    CRED_LOCK.lock().unwrap_or_else(|p| p.into_inner())
+}
+
 pub fn save_cookie(account_id: &str, cookie: &str) -> Result<(), String> {
+    let _guard = cred_lock();
     if cookie.is_empty() {
-        return clear_cookie(account_id);
+        return clear_locked(account_id);
     }
     let parts = split_parts(cookie, PART_UNITS);
     if parts.len() > MAX_PARTS {
         return Err("cookie is too long to store".to_string());
     }
-    clear_cookie(account_id)?;
+    clear_locked(account_id)?;
 
     let write_all = || -> Result<(), String> {
         for (i, part) in parts.iter().enumerate() {
@@ -60,7 +76,7 @@ pub fn save_cookie(account_id: &str, cookie: &str) -> Result<(), String> {
             Ok(())
         }
         Err(e) => {
-            let _ = clear_cookie(account_id);
+            let _ = clear_locked(account_id);
             log::warn!("secrets: {e}");
             Err(e)
         }
@@ -68,6 +84,7 @@ pub fn save_cookie(account_id: &str, cookie: &str) -> Result<(), String> {
 }
 
 pub fn load_cookie(account_id: &str) -> Option<String> {
+    let _guard = cred_lock();
     let header = match header_entry(account_id).ok()?.get_password() {
         Ok(h) => h,
         Err(keyring::Error::NoEntry) => return None,
@@ -98,6 +115,12 @@ pub fn load_cookie(account_id: &str) -> Option<String> {
 }
 
 pub fn clear_cookie(account_id: &str) -> Result<(), String> {
+    let _guard = cred_lock();
+    clear_locked(account_id)
+}
+
+/// `clear_cookie` body; caller holds `cred_lock()`.
+fn clear_locked(account_id: &str) -> Result<(), String> {
     let header = header_entry(account_id)?;
     let count = match header.get_password() {
         Ok(h) => parse_header(&h).unwrap_or(0),
@@ -217,6 +240,7 @@ mod tests {
     }
 
     fn part_exists(id: &str, n: usize) -> bool {
+        let _guard = cred_lock();
         part_entry(id, n).unwrap().get_password().is_ok()
     }
 
@@ -274,6 +298,29 @@ mod tests {
         clear_cookie(id).unwrap();
     }
 
+    /// Regression: unserialised concurrent writes/deletes used to leave stale parts.
+    #[test]
+    fn concurrent_save_and_clear_leave_nothing_behind() {
+        let accounts: Vec<TestAccount> = (0..6).map(|_| TestAccount::new()).collect();
+        let cookie = synthetic_cookie(5000);
+        std::thread::scope(|s| {
+            for acct in &accounts {
+                let cookie = cookie.as_str();
+                s.spawn(move || {
+                    save_cookie(&acct.0, cookie).unwrap();
+                    assert_eq!(load_cookie(&acct.0).as_deref(), Some(cookie));
+                    clear_cookie(&acct.0).unwrap();
+                });
+            }
+        });
+        for acct in &accounts {
+            assert_eq!(load_cookie(&acct.0), None);
+            for n in 1..=split_parts(&cookie, PART_UNITS).len() + 1 {
+                assert!(!part_exists(&acct.0, n), "stale part {n} for {}", acct.0);
+            }
+        }
+    }
+
     #[test]
     fn missing_account_loads_none_and_clears_ok() {
         let acct = TestAccount::new();
@@ -294,7 +341,10 @@ mod tests {
         let acct = TestAccount::new();
         let long = synthetic_cookie(4000);
         save_cookie(&acct.0, &long).unwrap();
-        part_entry(&acct.0, 2).unwrap().delete_credential().unwrap();
+        {
+            let _guard = cred_lock();
+            part_entry(&acct.0, 2).unwrap().delete_credential().unwrap();
+        }
         assert_eq!(load_cookie(&acct.0), None);
     }
 }
