@@ -1,0 +1,69 @@
+{
+  "page": {"id": "tymt9n04zgry", "name": "Claude", "url": "https://status.claude.com", "time_zone": "Etc/UTC", "updated_at": "2026-12-08T10:05:00.000Z"},
+  "components": [
+    {"id": "rwppv331jlwc", "name": "claude.ai", "status": "partial_outage", "group_id": null, "group": false},
+    {"id": "0qbwn08sd68x", "name": "Claude Console (platform.claude.com)", "status": "operational", "group_id": null, "group": false},
+    {"id": "k8w3r06qmzrp", "name": "Claude API (api.anthropic.com)", "status": "operational", "group_id": null, "group": false},
+    {"id": "yyzkbfz2thpt", "name": "Claude Code", "status": "degraded_performance", "group_id": null, "group": false},
+    {"id": "bpp5gb3hpjcl", "name": "Claude Cowork", "status": "operational", "group_id": null, "group": false},
+    {"id": "0scnb50nvy53", "name": "Claude for Government", "status": "operational", "group_id": null, "group": false}
+  ],
+  "incidents": [
+    {
+      "id": "inc-active-1",
+      "name": "Elevated errors on claude.ai and Claude Code",
+      "status": "identified",
+      "created_at": "2026-12-08T09:30:00.000Z",
+      "updated_at": "2026-12-08T10:00:00.000Z",
+      "impact": "major",
+      "incident_updates": [
+        {"id": "upd-2", "status": "identified", "body": "We have identified the cause and are rolling out a fix.", "created_at": "2026-12-08T09:55:12.345Z"},
+        {"id": "upd-1", "status": "investigating", "body": "We are investigating elevated errors.", "created_at": "2026-12-08T09:30:00.000Z"}
+      ],
+      "components": [
+        {"id": "rwppv331jlwc", "name": "claude.ai", "status": "partial_outage"},
+        {"id": "yyzkbfz2thpt", "name": "Claude Code", "status": "degraded_performance"}
+      ]
+    },
+    {
+      "id": "inc-general",
+      "name": "Delayed status updates",
+      "status": "monitoring",
+      "created_at": "2026-12-08T08:00:00Z",
+      "updated_at": "2026-12-08T08:45:00Z",
+      "impact": "minor",
+      "incident_updates": [],
+      "components": []
+    },
+    {
+      "id": "inc-gov",
+      "name": "Claude for Government login issues",
+      "status": "investigating",
+      "created_at": "2026-12-08T09:00:00.000Z",
+      "updated_at": "2026-12-08T09:10:00.000Z",
+      "impact": "minor",
+      "incident_updates": [
+        {"id": "upd-g1", "status": "investigating", "body": "Investigating login issues.", "created_at": "2026-12-08T09:10:00.000Z"}
+      ],
+      "components": [
+        {"id": "0scnb50nvy53", "name": "Claude for Government", "status": "operational"}
+      ]
+    },
+    {
+      "id": "inc-resolved",
+      "name": "Earlier API latency",
+      "status": "resolved",
+      "created_at": "2026-12-08T06:00:00.000Z",
+      "updated_at": "2026-12-08T07:00:00.000Z",
+      "impact": "minor",
+      "incident_updates": [
+        {"id": "upd-r1", "status": "resolved", "body": "This incident has been resolved.", "created_at": "2026-12-08T07:00:00.000Z"}
+      ],
+      "components": [
+        {"id": "k8w3r06qmzrp", "name": "Claude API (api.anthropic.com)", "status": "operational"}
+      ]
+    }
+  ],
+  "scheduled_maintenances": [],
+  "status": {"indicator": "major", "description": "Partial System Outage"}
+}

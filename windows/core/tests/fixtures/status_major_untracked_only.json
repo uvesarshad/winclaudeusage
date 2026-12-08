@@ -1,0 +1,28 @@
+{
+  "page": {"id": "tymt9n04zgry", "name": "Claude", "url": "https://status.claude.com", "time_zone": "Etc/UTC", "updated_at": "2026-12-08T13:00:00.000Z"},
+  "components": [
+    {"id": "rwppv331jlwc", "name": "claude.ai", "status": "operational", "group_id": null, "group": false},
+    {"id": "0qbwn08sd68x", "name": "Claude Console (platform.claude.com)", "status": "operational", "group_id": null, "group": false},
+    {"id": "k8w3r06qmzrp", "name": "Claude API (api.anthropic.com)", "status": "operational", "group_id": null, "group": false},
+    {"id": "yyzkbfz2thpt", "name": "Claude Code", "status": "operational", "group_id": null, "group": false},
+    {"id": "0scnb50nvy53", "name": "Claude for Government", "status": "major_outage", "group_id": null, "group": false}
+  ],
+  "incidents": [
+    {
+      "id": "inc-gov-outage",
+      "name": "Claude for Government unavailable",
+      "status": "investigating",
+      "created_at": "2026-12-08T12:40:00.000Z",
+      "updated_at": "2026-12-08T12:50:00.000Z",
+      "impact": "critical",
+      "incident_updates": [
+        {"id": "upd-go1", "status": "investigating", "body": "Claude for Government is unavailable.", "created_at": "2026-12-08T12:50:00.000Z"}
+      ],
+      "components": [
+        {"id": "0scnb50nvy53", "name": "Claude for Government", "status": "major_outage"}
+      ]
+    }
+  ],
+  "scheduled_maintenances": [],
+  "status": {"indicator": "critical", "description": "Major System Outage"}
+}

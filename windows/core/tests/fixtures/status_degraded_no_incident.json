@@ -1,0 +1,13 @@
+{
+  "page": {"id": "tymt9n04zgry", "name": "Claude", "url": "https://status.claude.com", "time_zone": "Etc/UTC", "updated_at": "2026-12-08T11:00:00.000Z"},
+  "components": [
+    {"id": "rwppv331jlwc", "name": "claude.ai", "status": "operational", "group_id": null, "group": false},
+    {"id": "0qbwn08sd68x", "name": "Claude Console (platform.claude.com)", "status": "operational", "group_id": null, "group": false},
+    {"id": "k8w3r06qmzrp", "name": "Claude API (api.anthropic.com)", "status": "degraded_performance", "group_id": null, "group": false},
+    {"id": "yyzkbfz2thpt", "name": "Claude Code", "status": "operational", "group_id": null, "group": false},
+    {"id": "0scnb50nvy53", "name": "Claude for Government", "status": "operational", "group_id": null, "group": false}
+  ],
+  "incidents": [],
+  "scheduled_maintenances": [],
+  "status": {"indicator": "minor", "description": "Minor Service Outage"}
+}
