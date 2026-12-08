@@ -38,3 +38,21 @@ ARM64 builds need the Visual Studio "MSVC ARM64 build tools" component plus `rus
 ## Code signing
 
 Installers are unsigned (owner decision D2), so SmartScreen warns on first run. Signing (e.g. Azure Trusted Signing, ~$10/month) can be added later via `bundle.windows.signCommand`.
+
+## Troubleshooting local builds
+
+- **`failed to bundle project: timeout: global`** — the Tauri CLI downloads NSIS
+  (`nsis-3.13.zip`) and `nsis_tauri_utils.zip` from GitHub with a short global
+  timeout; slow links fail. Download both files yourself, serve them locally
+  in the GitHub path layout (`<owner>/<repo>/releases/download/<version>/<asset>`,
+  e.g. `python -m http.server 8765`), and build with
+  `TAURI_BUNDLER_TOOLS_GITHUB_MIRROR_TEMPLATE=http://127.0.0.1:8765/<owner>/<repo>/releases/download/<version>/<asset>`.
+  Once extracted to `%LOCALAPPDATA%\tauri\NSIS` the files are reused.
+- The signing password lives in `%USERPROFILE%\.tauri\claudeusagebar-windows-updater.key.password`.
+
+## Uninstall behaviour
+
+- Always: removes the app, its Start-menu shortcut and the Start-with-Windows entry.
+- With "Delete the application data" ticked (or `uninstall.exe /S /DELETEAPPDATA`):
+  also removes `%APPDATA%\ClaudeUsageBar`, `%LOCALAPPDATA%\ClaudeUsageBar` and every
+  `ClaudeUsageBar/…` credential (saved cookies). See `windows/src-tauri/nsis/hooks.nsh`.

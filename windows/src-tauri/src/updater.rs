@@ -3,7 +3,7 @@
 //! **Endpoint:** `plugins.updater.endpoints` in `tauri.conf.json` points at the
 //! fork's `releases/latest/download/latest.json` (the manifest `tauri build`
 //! emits with `createUpdaterArtifacts`). Until the fork exists the URL holds an
-//! `OWNER` placeholder; the check then fails (404) and is treated as "no update".
+//! `OWNER` placeholder, and the check is skipped (no request, no log noise).
 //!
 //! **Signing:** every update is verified against the public key in
 //! `tauri.conf.json`. The private key lives outside the repo at
@@ -41,7 +41,7 @@ fn pending() -> std::sync::MutexGuard<'static, Option<Update>> {
 /// Check the release endpoint; `true` when a signed update newer than this build
 /// exists (sets `update_install.can_install` via the engine).
 pub async fn check(app: &AppHandle) -> bool {
-    if cfg!(debug_assertions) {
+    if cfg!(debug_assertions) || endpoint_is_placeholder(app) {
         return false;
     }
     let found = match app.updater() {
@@ -63,6 +63,20 @@ pub async fn check(app: &AppHandle) -> bool {
     }
     *pending() = found;
     available
+}
+
+/// True while the configured endpoint still holds the fork's `OWNER` placeholder.
+fn endpoint_is_placeholder(app: &AppHandle) -> bool {
+    app.config()
+        .plugins
+        .0
+        .get("updater")
+        .and_then(|u| u.get("endpoints"))
+        .and_then(|e| e.as_array())
+        .is_some_and(|eps| {
+            eps.iter()
+                .any(|e| e.as_str().is_some_and(|s| s.contains("/OWNER/")))
+        })
 }
 
 /// Download + install the update found by `check`, reporting progress to the
