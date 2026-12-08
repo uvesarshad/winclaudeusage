@@ -1,5 +1,5 @@
 > Source plan: [26-12-08-plan-windows-app](./26-12-08-plan-windows-app.md)
-> Updated: 26-12-08 · 2/40 done
+> Updated: 26-12-08 · 4/40 done
 
 # Tasks: ClaudeUsageBar for Windows
 
@@ -16,8 +16,8 @@ Decisions applied (plan §11): fork with credit and no donate link · own update
 - [ ] **(§4)** Logging: rolling log file in `%LOCALAPPDATA%`; never log the cookie or full response bodies.
 - [ ] **(§5)** claude.ai client: org id from `lastActiveOrg` else `/api/bootstrap`; same headers as macOS; usage, resets, overage and credits GETs; 401/403 → "cookie expired"; network error → keep last data marked stale; at most one fetch in flight.
 - [ ] **(§9 R1)** Confirm claude.ai accepts the app's requests with a real cookie (owner pastes it into the running app, not into chat); if blocked, add the hidden-WebView2 request fallback.
-- [ ] **(§5, §7.3)** Parsers for usage (`five_hour`, `seven_day`, `seven_day_sonnet`, Fable in `limits[]`, `iguana_necktie`), `cedar_ember` resets, overage and prepaid credits; missing fields hide rows instead of failing; scrubbed fixtures for Free, Pro, Max, no-5-hour and extra-usage shapes; unit tests.
-- [ ] **(§4)** Port formatting rules exactly: countdown, reset text in both styles plus the alternate on hover, resets-expiry text, money, relative time, colour bands, pace marker text and tolerance, component short names; unit tests.
+- [x] **(§5, §7.3)** Parsers for usage (`five_hour`, `seven_day`, `seven_day_sonnet`, Fable in `limits[]`, `iguana_necktie`), `cedar_ember` resets, overage and prepaid credits; missing fields hide rows instead of failing; scrubbed fixtures for Free, Pro, Max, no-5-hour and extra-usage shapes; unit tests.
+- [x] **(§4)** Port formatting rules exactly: countdown, reset text in both styles plus the alternate on hover, resets-expiry text, money, relative time, colour bands, pace marker text and tolerance, component short names; unit tests.
 - [ ] **(§4)** Scheduler: fetch on launch, usage + status every 5 min, feed every 3 h, manual refresh, refresh on wake from sleep and on network reconnect, back-off after repeated failures.
 - [ ] **(§2, §7.2)** Tray icon rendering: percentage drawn into the icon, coloured by band, crisp at 16/20/24/32 px; follows weekly when there's no session; tooltip with session, weekly and reset times; distinct states for no cookie, expired and stale.
 - [ ] **(§2, §7.2)** Cookie panel: Windows-worded steps (F12 / Ctrl+Shift+I), tutorial link, paste box, Save & Fetch, Clear, result message; opens automatically on first run when no cookie is set.
