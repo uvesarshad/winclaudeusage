@@ -1,0 +1,11 @@
+{
+  "version": "1.3.0",
+  "title": "ClaudeUsageBar 1.3",
+  "description": "Multiple accounts.",
+  "download_url": "https://github.com/OWNER/ClaudeUsageBar/releases/latest",
+  "message": {
+    "id": "msg-1",
+    "title": "Heads up",
+    "body": "claude.ai changed its usage page."
+  }
+}
