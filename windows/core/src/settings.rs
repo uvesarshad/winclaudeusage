@@ -10,7 +10,7 @@ pub const DEFAULT_THRESHOLDS: [i64; 4] = [25, 50, 75, 90];
 /// Windows-only feed; must never point at the macOS feed. Overridable in settings.json.
 /// Points at the fork once it exists (see docs/windows/RELEASING.md).
 pub const DEFAULT_FEED_URL: &str =
-    "https://raw.githubusercontent.com/OWNER/ClaudeUsageBar/main/windows/feed/latest.json";
+    "https://raw.githubusercontent.com/uvesarshad/winclaudeusage/main/windows/feed/latest.json";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]

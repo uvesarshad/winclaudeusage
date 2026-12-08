@@ -2,12 +2,10 @@
 
 ## One-time setup (owner)
 
-1. **Create the fork** on GitHub (e.g. `<you>/ClaudeUsageBar`) and push this repo's `windows-app` work to it.
-2. **Point the app at the fork** — replace the `OWNER` placeholder in:
-   - `windows/src-tauri/tauri.conf.json` → `plugins.updater.endpoints` (`https://github.com/<you>/ClaudeUsageBar/releases/latest/download/latest.json`)
-   - `windows/core/src/settings.rs` → `DEFAULT_FEED_URL` (`https://raw.githubusercontent.com/<you>/ClaudeUsageBar/main/windows/feed/latest.json`)
-   - `windows/feed/latest.json` → button URLs
-   While `OWNER` is present the app skips the feed and the update check (no errors shown).
+1. **Home repo:** `https://github.com/uvesarshad/winclaudeusage`. Push this repo's `windows-app` work to its `main` branch (the feed is read from `main/windows/feed/latest.json`).
+   **The repo must be public:** the app fetches the feed and update manifest without signing in, so a private repo means installed copies silently find no updates or messages.
+2. **App already points at it:** updater endpoint in `windows/src-tauri/tauri.conf.json`, `DEFAULT_FEED_URL` in `windows/core/src/settings.rs`, and the button URLs in `windows/feed/latest.json`.
+   (Older builds that stored the `OWNER` placeholder pick up the real default on next launch.)
 3. **Back up the update-signing key.** It was generated at
    `%USERPROFILE%\.tauri\claudeusagebar-windows-updater.key` with its password in `…key.password`.
    Store both in a password manager. Losing them means installed copies can never auto-update again

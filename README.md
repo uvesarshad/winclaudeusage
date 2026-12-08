@@ -15,9 +15,9 @@ A lightweight, open-source macOS menu bar application that displays your Claude.
 
 ## 🪟 Windows (community port)
 
-`windows/` holds a Windows 10/11 tray port of this app, maintained in this fork. It is based on the original MIT-licensed [ClaudeUsageBar](https://github.com/Artzainnn/ClaudeUsageBar) by Artzainnn and is not affiliated with Anthropic or with the original author.
+`windows/` holds a Windows 10/11 tray port of this app, maintained at [uvesarshad/winclaudeusage](https://github.com/uvesarshad/winclaudeusage). It is based on the original MIT-licensed [ClaudeUsageBar](https://github.com/Artzainnn/ClaudeUsageBar) by Artzainnn and is not affiliated with Anthropic or with the original author.
 
-**Install:** download `ClaudeUsageBar_<version>_x64-setup.exe` (or `_arm64-setup.exe`) from this fork's Releases and run it. It installs per user (no admin). The installer isn't code-signed, so SmartScreen may say "Windows protected your PC": choose **More info → Run anyway**.
+**Install:** download `ClaudeUsageBar_<version>_x64-setup.exe` (or `_arm64-setup.exe`) from [Releases](https://github.com/uvesarshad/winclaudeusage/releases) and run it. It installs per user (no admin). The installer isn't code-signed, so SmartScreen may say "Windows protected your PC": choose **More info → Run anyway**.
 
 **Set up:** click the tray icon (if you can't see it, open the **^** overflow and drag it onto the taskbar), then follow the cookie steps in the flyout:
 

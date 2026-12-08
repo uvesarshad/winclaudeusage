@@ -5,7 +5,7 @@
   "buttons": [
     {
       "label": "Release notes",
-      "url": "https://github.com/OWNER/ClaudeUsageBar/releases/latest",
+      "url": "https://github.com/uvesarshad/winclaudeusage/releases/latest",
       "style": "secondary"
     }
   ]

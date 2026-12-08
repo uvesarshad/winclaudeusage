@@ -28,5 +28,5 @@ Source plan: [26-12-08-plan-windows-app](../plan/26-12-08-plan-windows-app.md). 
 - **Pure logic in a separate crate** so it's tested without building Tauri.
 - **Storage:** settings `%APPDATA%\ClaudeUsageBar\settings.json`; internal state `state.json` beside it; usage history `%LOCALAPPDATA%\ClaudeUsageBar\history.json`; cookie in Windows Credential Manager (`ClaudeUsageBar/<account-id>`); logs `%LOCALAPPDATA%\io.github.claudeusagebar.windows\logs`.
 - **R1 (Cloudflare):** probing on 26-12-08 showed claude.ai answers a plain client with full browser-like headers with normal API JSON, but serves a managed challenge to thin header sets. The client sends the macOS header set; on a challenge it retries once through a hidden WebView2 (`webfetch.rs`).
-- **Feed:** Windows-only `latest.json` (settings `feedUrl`); skipped while the URL still has the `OWNER` placeholder (fork not created yet).
+- **Feed:** Windows-only `latest.json` (settings `feedUrl`); served from `uvesarshad/winclaudeusage` (raw `main/windows/feed/latest.json`); a URL still holding the old `OWNER` placeholder is skipped, and a stored one is replaced by the default on load.
 - **Updater key:** private key at `%USERPROFILE%\.tauri\claudeusagebar-windows-updater.key` (+ `.password`), never in the repo; public key in `tauri.conf.json`.

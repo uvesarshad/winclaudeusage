@@ -1,5 +1,5 @@
 > Source plan: [26-12-08-plan-windows-app](./26-12-08-plan-windows-app.md)
-> Updated: 26-12-08 · 29/40 done
+> Updated: 26-12-08 · 32/40 done
 
 # Tasks: ClaudeUsageBar for Windows
 
@@ -31,9 +31,9 @@ Decisions applied (plan §11): fork with credit and no donate link · own update
 - [x] **(§6)** Theme and visuals: System follows Windows app mode live, forced Dark/Light honoured, high-contrast respected; Mica on Windows 11, solid on Windows 10; Segoe UI Variable and Fluent-style controls.
 - [ ] **(§6, R6)** First-run tip on pinning the tray icon to the taskbar, plus a toast on the first successful fetch.
 - [x] **(§11 D1)** Fork identity: no donate link; About line crediting the original ClaudeUsageBar project and its MIT licence; Windows install/build section in the README; LICENSE kept.
-- [ ] **(§11 D1, D3)** `[owner]` Create the GitHub fork and give its URL; it becomes the home of the update feed and releases.
-- [ ] **(§2, §11 D3)** Windows update feed: own `latest.json` in the fork, URL in config; port banner + message-card logic exactly (newest wins, dismiss, notify once per version/id, seed silently on first run, version compare, safe-URL allowlist pointed at the fork); tests.
-- [ ] **(§11 D3)** Auto-updater on the fork's GitHub Releases: generate the update-signing key, keep the private key outside the repo, "Install update" button in the banner.
+- [x] **(§11 D1, D3)** `[owner]` Create the GitHub fork and give its URL; it becomes the home of the update feed and releases.
+- [x] **(§2, §11 D3)** Windows update feed: own `latest.json` in the fork, URL in config; port banner + message-card logic exactly (newest wins, dismiss, notify once per version/id, seed silently on first run, version compare, safe-URL allowlist pointed at the fork); tests.
+- [x] **(§11 D3)** Auto-updater on the fork's GitHub Releases: generate the update-signing key, keep the private key outside the repo, "Install update" button in the banner.
 - [ ] **(§11 D3)** `[owner]` Back up the update-signing private key and its password (e.g. password manager); losing it means existing installs can't auto-update.
 - [x] **(§7.7)** App icon set (multi-size `.ico`) from the existing app icon PNG.
 - [ ] **(§7.7, R5)** NSIS installer for x64 and ARM64 with Start-menu shortcut and app identity so toasts work; uninstall removes autostart; unsigned per plan §11.
