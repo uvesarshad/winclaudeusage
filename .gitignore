@@ -76,4 +76,4 @@ windows/dist/
 windows/src-tauri/gen/schemas/
 *.key
 *.key.pub.bak
-windows/target-main/
+windows/target-*/
