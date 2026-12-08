@@ -1,0 +1,20 @@
+{
+  "account": {
+    "uuid": "00000000-0000-4000-8000-00000000a001",
+    "email_address": "user@example.com",
+    "full_name": "Example User",
+    "lastActiveOrgId": "11111111-2222-4333-8444-555555555555",
+    "memberships": [
+      {
+        "organization": {
+          "uuid": "11111111-2222-4333-8444-555555555555",
+          "name": "Example Org",
+          "capabilities": ["chat", "claude_pro"]
+        },
+        "role": "admin"
+      }
+    ]
+  },
+  "statsig": {},
+  "intercom_account_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+}

@@ -1,0 +1,30 @@
+{
+  "five_hour": {
+    "utilization": 47.0,
+    "resets_at": "2026-12-08T16:59:59.661633+00:00"
+  },
+  "seven_day": {
+    "utilization": 68.0,
+    "resets_at": "2026-12-11T09:00:00.661654+00:00"
+  },
+  "seven_day_oauth_apps": null,
+  "seven_day_opus": null,
+  "seven_day_sonnet": {
+    "utilization": 21.0,
+    "resets_at": "2026-12-11T09:00:00Z"
+  },
+  "iguana_necktie": {
+    "limit_dollars": 0,
+    "used_dollars": 0,
+    "resets_at": null
+  },
+  "extra_usage": null,
+  "limits": [
+    {
+      "id": "weekly_all_models",
+      "percent": 68,
+      "resets_at": "2026-12-11T09:00:00.661654+00:00",
+      "scope": { "type": "organization" }
+    }
+  ]
+}

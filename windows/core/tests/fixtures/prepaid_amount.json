@@ -1,0 +1,8 @@
+{
+  "amount": 2500,
+  "currency": "USD",
+  "tranches": [
+    { "id": "tranche_0001", "original_amount_minor_units": 10000, "remaining_amount_minor_units": 9999 }
+  ],
+  "promo_tranches": []
+}

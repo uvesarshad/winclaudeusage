@@ -1,0 +1,7 @@
+{
+  "is_enabled": false,
+  "monthly_credit_limit": null,
+  "used_credits": null,
+  "disabled_reason": "not_enabled",
+  "disabled_until": null
+}

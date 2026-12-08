@@ -1,0 +1,24 @@
+{
+  "five_hour": {
+    "utilization": 99.99,
+    "resets_at": "2026-12-08T15:00:00Z"
+  },
+  "seven_day": {
+    "utilization": 0.4,
+    "resets_at": "2026-12-12T08:00:00.5Z"
+  },
+  "seven_day_sonnet": {
+    "utilization": 142.7
+  },
+  "iguana_necktie": {
+    "limit_dollars": 25.5,
+    "used_dollars": 3
+  },
+  "limits": [
+    {
+      "percent": 33.9,
+      "resets_at": "2026-12-12T08:00:00-05:00",
+      "scope": { "type": "model", "model": { "display_name": "Fable" } }
+    }
+  ]
+}
