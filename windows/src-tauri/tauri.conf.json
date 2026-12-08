@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ClaudeUsageBar",
+  "version": "1.0.0",
+  "identifier": "io.github.claudeusagebar.windows",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "ClaudeUsageBar for Windows (community port)",
+    "copyright": "MIT licensed. Port of ClaudeUsageBar by Artzainnn.",
+    "category": "Utility",
+    "shortDescription": "Claude.ai usage in your system tray",
+    "longDescription": "Shows your Claude.ai session and weekly usage in the Windows system tray, with alerts and Anthropic service status. A Windows port of the MIT-licensed ClaudeUsageBar for macOS.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "createUpdaterArtifacts": true,
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEE4OUZGRTBBMzdFQUE0Q0EKUldUS3BPbzNDdjZmcU9va0JyT1N6eWVUeWxVaVlPT05rZHNNWkJWLzIwWkVnODc2N29mSUd5MjAK",
+      "endpoints": [
+        "https://github.com/OWNER/ClaudeUsageBar/releases/latest/download/latest.json"
+      ],
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

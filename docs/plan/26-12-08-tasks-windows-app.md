@@ -1,12 +1,12 @@
 > Source plan: [26-12-08-plan-windows-app](./26-12-08-plan-windows-app.md)
-> Updated: 26-12-08 · 0/40 done
+> Updated: 26-12-08 · 2/40 done
 
 # Tasks: ClaudeUsageBar for Windows
 
 Tags cite the plan section each task implements. Items marked `[owner]` need the owner; `[live]` touches a public/live service.
 Decisions applied (plan §11): fork with credit and no donate link · own update feed + auto-updater on the fork · account risk accepted · installer ships unsigned.
 
-- [ ] **(§4)** Initialise a local git repo, commit the existing tree as a clearly labelled baseline commit, work on a job branch; add Windows build outputs (`target/`, `dist/`, `node_modules/`) to `.gitignore`.
+- [x] **(§4)** Initialise a local git repo, commit the existing tree as a clearly labelled baseline commit, work on a job branch; add Windows build outputs (`target/`, `dist/`, `node_modules/`) to `.gitignore`.
 - [ ] **(§3, §7.1)** Scaffold a Tauri v2 + Svelte/TypeScript app in `windows/` (product name, app id, version 1.0.0); dev build launches.
 - [ ] **(§4)** Define the Rust ↔ UI contract: one `AppState`, a state-changed event, and commands (`refresh`, `save_cookie`, `clear_cookie`, `set_setting`, `test_notification`, `dismiss_banner`, `open_url`).
 - [ ] **(§7.1)** Tray icon with context menu (Open, Refresh, Settings, Quit); single instance, where a second launch opens the running app's flyout.
@@ -35,7 +35,7 @@ Decisions applied (plan §11): fork with credit and no donate link · own update
 - [ ] **(§2, §11 D3)** Windows update feed: own `latest.json` in the fork, URL in config; port banner + message-card logic exactly (newest wins, dismiss, notify once per version/id, seed silently on first run, version compare, safe-URL allowlist pointed at the fork); tests.
 - [ ] **(§11 D3)** Auto-updater on the fork's GitHub Releases: generate the update-signing key, keep the private key outside the repo, "Install update" button in the banner.
 - [ ] **(§11 D3)** `[owner]` Back up the update-signing private key and its password (e.g. password manager); losing it means existing installs can't auto-update.
-- [ ] **(§7.7)** App icon set (multi-size `.ico`) from the existing app icon PNG.
+- [x] **(§7.7)** App icon set (multi-size `.ico`) from the existing app icon PNG.
 - [ ] **(§7.7, R5)** NSIS installer for x64 and ARM64 with Start-menu shortcut and app identity so toasts work; uninstall removes autostart; unsigned per plan §11.
 - [ ] **(§8)** UI component tests for what shows for each plan shape (visibility rules).
 - [ ] **(§7.8)** Manual QA on the installed build: DPI 100–200%, multi-monitor, taskbar on each edge, light/dark/high-contrast, sleep/wake, offline, expired cookie, clean install → uninstall on a fresh user account; Windows 10 if a machine is available.

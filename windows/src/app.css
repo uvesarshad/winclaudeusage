@@ -1,0 +1,169 @@
+/* Global tokens (hotspot: Main only). Components use these variables, never raw colours.
+   Theme is set on <html data-theme="dark|light"> and data-hc="1" for high contrast,
+   data-backdrop="mica|solid" for Windows 11 Mica vs a solid Windows 10 surface. */
+
+:root {
+  --font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+
+  --fs-title: 14px;
+  --fs-body: 13px;
+  --fs-caption: 12px;
+  --fs-small: 11px;
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --gap: 12px;
+  --pad: 14px;
+
+  --green: #16a34a;
+  --orange: #f59e0b;
+  --red: #e5484d;
+  --yellow: #eab308;
+  --blue: #3b82f6;
+  --gray: #8a8a8a;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f3f3;
+  --bg-mica: rgba(243, 243, 243, 0.72);
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-strong: #ffffff;
+  --text: #1a1a1a;
+  --text-2: #3d3d3d;
+  --text-3: #616161;
+  --border: rgba(0, 0, 0, 0.08);
+  --track: rgba(0, 0, 0, 0.1);
+  --accent: #005fb8;
+  --accent-text: #ffffff;
+  --accent-soft: rgba(0, 95, 184, 0.1);
+  --warn-soft: rgba(245, 158, 11, 0.12);
+  --error-text: #b45309;
+  --control: rgba(255, 255, 255, 0.85);
+  --control-hover: rgba(249, 249, 249, 0.6);
+  --tooltip-bg: #ffffff;
+  --focus: #1a1a1a;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #202020;
+  --bg-mica: rgba(32, 32, 32, 0.6);
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: #2b2b2b;
+  --text: #ffffff;
+  --text-2: #d6d6d6;
+  --text-3: #a8a8a8;
+  --border: rgba(255, 255, 255, 0.08);
+  --track: rgba(255, 255, 255, 0.14);
+  --accent: #60cdff;
+  --accent-text: #000000;
+  --accent-soft: rgba(96, 205, 255, 0.12);
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --error-text: #fbbf24;
+  --control: rgba(255, 255, 255, 0.06);
+  --control-hover: rgba(255, 255, 255, 0.09);
+  --tooltip-bg: #2c2c2c;
+  --focus: #ffffff;
+}
+
+/* High contrast: defer to the system colours. */
+:root[data-hc="1"] {
+  forced-color-adjust: auto;
+  --bg: Canvas;
+  --bg-mica: Canvas;
+  --surface: Canvas;
+  --surface-strong: Canvas;
+  --text: CanvasText;
+  --text-2: CanvasText;
+  --text-3: CanvasText;
+  --border: CanvasText;
+  --track: GrayText;
+  --accent: Highlight;
+  --accent-text: HighlightText;
+  --accent-soft: Canvas;
+  --warn-soft: Canvas;
+  --error-text: CanvasText;
+  --control: ButtonFace;
+  --control-hover: ButtonFace;
+  --tooltip-bg: Canvas;
+  --focus: Highlight;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+  overflow: hidden;
+}
+
+:root[data-backdrop="solid"] body,
+:root[data-hc="1"] body { background: var(--bg); }
+:root[data-backdrop="mica"] body { background: var(--bg-mica); }
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}
+
+/* Fluent-ish controls shared by components. */
+.btn {
+  border: 1px solid var(--border);
+  background: var(--control);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-size: var(--fs-caption);
+  line-height: 18px;
+}
+.btn:hover { background: var(--control-hover); }
+.btn.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: 0.5; }
+
+.link {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-size: var(--fs-caption);
+}
+.link:hover { text-decoration: underline; }
+
+.caption { font-size: var(--fs-caption); color: var(--text-2); }
+.small { font-size: var(--fs-small); color: var(--text-3); }
+.divider { height: 1px; background: var(--border); border: none; margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+
+input[type="checkbox"] { accent-color: var(--accent); margin: 2px 0 0; }
+
+textarea, input[type="text"] {
+  font: inherit;
+  font-size: var(--fs-small);
+  color: var(--text);
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-bottom-color: var(--text-3);
+  border-radius: var(--radius-sm);
+  padding: 4px 6px;
+  user-select: text;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: var(--track); border-radius: 3px; }

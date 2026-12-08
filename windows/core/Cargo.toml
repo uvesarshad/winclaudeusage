@@ -1,0 +1,11 @@
+[package]
+name = "cub-core"
+description = "Pure, platform-free logic for ClaudeUsageBar for Windows: data model, parsers, status, feed and alert rules."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true

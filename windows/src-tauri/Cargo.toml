@@ -1,0 +1,52 @@
+[package]
+name = "claudeusagebar"
+description = "ClaudeUsageBar for Windows: Claude.ai usage in the system tray"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "claudeusagebar_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+cub-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-process = "2"
+tauri-plugin-log = "2"
+log = "0.4"
+tokio = { version = "1", features = ["sync", "time", "macros"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls", "gzip", "brotli", "deflate"] }
+keyring = { version = "3", features = ["windows-native"] }
+tauri-winrt-notification = "0.7"
+tiny-skia = "0.11"
+ab_glyph = "0.2"
+uuid = { version = "1", features = ["v4"] }
+url = "2"
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_System_Registry",
+  "Win32_System_SystemInformation",
+  "Win32_UI_Accessibility",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Shell",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_Dwm",
+] }
+webview2-com = "0.39"
+
+[features]
+# Tauri uses this for `tauri dev` vs production asset loading.
+custom-protocol = ["tauri/custom-protocol"]
